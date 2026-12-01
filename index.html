@@ -197,17 +197,6 @@
 <script>
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* صفحهٔ شروع (نمایشی) */
-  const boot = document.getElementById('boot');
-  if (!calm) {
-    boot.style.display = 'flex';
-    const text = '> loading SECURITY REXA...\n> loading design...\n> welcomeAMiRReXa';
-    let i = 0;
-    const done = () => { boot.style.opacity = 0; setTimeout(() => boot.remove(), 500); };
-    const type = () => { boot.textContent = text.slice(0, ++i); i < text.length ? setTimeout(type, 30) : setTimeout(done, 500); };
-    boot.onclick = done; type();
-  }
-
   /* باران ماتریکسی */
   const c = document.getElementById('net'), x = c.getContext('2d');
   let drops = [];
