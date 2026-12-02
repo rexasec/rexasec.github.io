@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رکسا | امیرحسین شیری - Security Rexa</title>
+<meta name="description" content="صفحه رسمی Security Rexa؛ راه ارتباطی و مطالب امنیت دیجیتال.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: #000; color: #fff;
+    font-family: 'B Nazanin',Tahoma, sans-serif;
+    display: flex; justify-content: center; align-items: center; padding: 24px 16px;
+  }
+  /* هاله‌های نور تا حالت شیشه‌ای دیده شود */
+  body::before, body::after {
+    content: ""; position: fixed; width: 280px; height: 280px;
+    border-radius: 50%; filter: blur(90px); opacity: .45; z-index: -1;
+  }
+  body::before { background: #00ff99; top: 5%; left: 5%; }
+  body::after  { background: #6a00ff; bottom: 5%; right: 5%; }
+
+  .glass {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-radius: 18px;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  header { padding: 28px 16px; margin-bottom: 18px; }
+  h1 { direction: ltr; font: bold 28px monospace; letter-spacing: 2px; text-shadow: 0 0 14px #00ff99; }
+  header p { margin-top: 10px; opacity: .7; font-size: 14px; }
+
+  .item {
+    display: block; padding: 16px; margin-bottom: 14px;
+    color: #fff; text-decoration: none; line-height: 1.8;
+    opacity: 0; transform: translateY(-20px);
+    animation: drop .6s ease forwards;
+  }
+  a.item:hover, a.item:focus { border-color: #00ff99; box-shadow: 0 0 18px rgba(0,255,153,.35); }
+  .item:nth-of-type(1) { animation-delay: .2s; }
+  .item:nth-of-type(2) { animation-delay: .4s; }
+  .item:nth-of-type(3) { animation-delay: .6s; }
+  .item:nth-of-type(4) { animation-delay: .8s; }
+  @keyframes drop { to { opacity: 1; transform: translateY(0); } }
+  small { display: block; opacity: .65; }
+
+  /* دکمه‌ها، فرورفتگی و انیمیشن اسکرول */
+  button.item { width: 100%; font: inherit; cursor: pointer; }
+  .item { opacity: 1; transform: none; animation: none; user-select: none; -webkit-tap-highlight-color: transparent;
+          transition: opacity .6s, transform .25s, box-shadow .15s; }
+  .js .item { opacity: 0; transform: translateY(40px); }
+  .js .item.show { opacity: 1; transform: none; }
+  .item:active, .js .item.show:active, a.item:active { transform: scale(.96); box-shadow: inset 0 4px 14px rgba(0,0,0,.8), inset 0 0 8px rgba(0,255,153,.35); }
+  h2 { margin: 26px 0 14px; font-size: 18px; }
+
+  /* ===== نسخهٔ ویژه ===== */
+  body { background: #030507; }
+  #net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  header.glass { position: relative; overflow: hidden; padding: 38px 16px; border: 1px solid transparent;
+    background: linear-gradient(#070b0e,#070b0e) padding-box,
+                linear-gradient(120deg,#00ff99,#222 35%,#222 65%,#8a2bff) border-box;
+    box-shadow: 0 0 45px rgba(0,255,153,.18), 0 20px 50px rgba(0,0,0,.7); }
+  header::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; left: -90px;
+    background: linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+    transform: skewX(-20deg); animation: shine 4s infinite; }
+  @keyframes shine { 40%, 100% { left: 120%; } }
+  .shield { width: 62px; height: 62px; margin-bottom: 14px; filter: drop-shadow(0 0 10px #00ff99); }
+  h1 { font: bold 29px 'Courier New', monospace; text-shadow: 0 0 8px #00ff99, 0 0 28px rgba(0,255,153,.6); }
+  header p { letter-spacing: 1px; color: #bfffe6; }
+  .item { background: linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+    box-shadow: 0 8px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16); }
+  .item:hover { border-color: rgba(0,255,153,.7); }
+  a.item { background: linear-gradient(100deg,rgba(0,255,153,.22),rgba(138,43,255,.28)); font-weight: bold; }
+  h2 { color: #00ff99; text-shadow: 0 0 12px rgba(0,255,153,.5); }
+  footer { margin-top: 26px; font: 12px 'Courier New', monospace; opacity: .5; direction: ltr; }
+  @media (prefers-reduced-motion: reduce) { header::after { display: none; } }
+
+  /* ===== نسخهٔ سینمایی ===== */
+  #net { opacity: .35; }
+  #bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: left; transform: scaleX(0);
+    background: linear-gradient(90deg,#00ff99,#8a2bff); z-index: 5; }
+  #boot { position: fixed; inset: 0; background: #000; z-index: 10; display: none; align-items: center; justify-content: center;
+    color: #00ff99; font: 15px/2.2 'Courier New', monospace; direction: ltr; white-space: pre; cursor: pointer; transition: opacity .5s; }
+  h1 { position: relative; width: fit-content; margin: 0 auto; }
+  h1::before, h1::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  h1::before { color: #ff0066; animation: glitch 3.5s infinite; }
+  h1::after  { color: #00d9ff; animation: glitch 3.5s .08s infinite reverse; }
+  @keyframes glitch { 0%,90%,100% { opacity: 0; transform: none; clip-path: none; }
+    92% { opacity: .8; transform: translate(-4px,1px); clip-path: inset(10% 0 55% 0); }
+    95% { opacity: .8; transform: translate(4px,-1px); clip-path: inset(60% 0 8% 0); } }
+  .item.glass { position: relative; overflow: hidden; }
+  .item.glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(160px circle at var(--x,50%) var(--y,50%), rgba(0,255,153,.35), transparent 70%); }
+  .item.glass:hover::before, .item.glass:active::before { opacity: 1; }
+  .js .item.glass.show:hover { transform: perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+  .js .item.glass.show:active { transform: scale(.95); }
+  @media (prefers-reduced-motion: reduce) { h1::before, h1::after { display: none; } }
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"></div>
+<div id="bar"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<main>
+  <header class="glass">
+    <!-- لوگو: فایل logo.png را کنار این فایل بگذارید و خط زیر را فعال کنید -->
+    <!-- <img src="logo.png" alt="لوگوی Security Rexa" width="90"> -->
+    <svg class="shield" viewBox="0 0 64 64" fill="none" stroke="#00ff99" stroke-width="3" aria-hidden="true"><path d="M32 4 56 14v16c0 15-10 25-24 30C18 55 8 45 8 30V14Z"/><rect x="22" y="30" width="20" height="15" rx="3"/><path d="M26 30v-5a6 6 0 0 1 12 0v5"/></svg>
+    <h1 data-text="SECURITY REXA">SECURITY REXA</h1>
+    <p>رکسا | امیرحسین شیری | امنیت دیجیتال</p>
+  </header>
+
+  <a class="item glass" href="https://instagram.com/iwasrexa" target="_blank" rel="noopener">
+    <bdi dir="ltr">instagram : @IWASREXA</bdi>
+  </a>
+  <a class="item glass" href="https://t.me/amirrexa0g" target="_blank" rel="noopener">آموزش امنیت<small>پیوی تلگرام</small></a>
+  <button type="button" class="item glass">نکته‌های حفاظت از حساب<small>رمز قوی و ورود دومرحله‌ای را فعال کنید</small></button>
+  <button type="button" class="item glass">درباره من<small>none</small></button>
+ 
+  <h2>قوی کردن پیج اینستاگرام</h2>
+  <button type="button" class="item glass">پیج را مشخص کنید<small>یک موضوع اصلی و بیوی روشن داشته باشید</small></button>
+  <button type="button" class="item glass">منظم پست بگذارید<small>مثلاً هفته‌ای سه پست یا ریلز</small></button>
+  <button type="button" class="item glass">شروع ریلز جذاب باشد<small>در چند ثانیهٔ اول یک سؤال یا نکتهٔ مهم بگویید</small></button>
+  <button type="button" class="item glass">محتوای ذخیره‌کردنی بسازید<small>مثلاً «۵ کار برای امن کردن اینستاگرام»</small></button>
+  <button type="button" class="item glass">با مخاطب حرف بزنید<small>به کامنت‌ها جواب بدهید و در استوری نظرسنجی بگذارید</small></button>
+  <button type="button" class="item glass">آمار را بررسی کنید<small>ببینید کدام پست بهتر بوده و شبیه آن بسازید</small></button>
+  <button type="button" class="item glass">فالوور فیک نخرید<small>تعامل واقعی مهم‌تر از عدد است</small></button>
+<details class="item glass box" id="priceBox">
+  <summary>قیمت دلار و طلا</summary>
+  <p>دلار: <b id="usd">…</b></p>
+  <p>طلای ۱۸ عیار (هر گرم): <b id="gold">…</b></p>
+  <small id="when"></small>
+  <small>منبع: tgju از طریق tabloo</small>
+</details>
+<details class="item glass box">
+  <summary>ساعت و تاریخ</summary>
+  <p>ساعت تهران: <b id="clock"></b></p>
+  <p id="shamsi"></p>
+  <p id="miladi" dir="ltr"></p>
+</details>
+<style>
+  .box { padding: 16px; margin-top: 14px; line-height: 2.2; }
+  .box summary { cursor: pointer; font-weight: bold; }
+  .box.item.glass { border-color: rgba(0,255,153,.35); }
+  .box.item.glass:hover, .box.item.glass:active, .box.item.glass[open] {
+    background: linear-gradient(145deg, rgba(0,140,255,.45), rgba(0,60,180,.2));
+    border-color: #2fa8ff; box-shadow: 0 0 22px rgba(47,168,255,.55); }
+  .box.item.glass::before { background: radial-gradient(160px circle at var(--x,50%) var(--y,50%), rgba(47,168,255,.4), transparent 70%); }
+</style>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const tz = 'Asia/Tehran';
+  const day = { timeZone: tz, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  function tick() {
+    const now = new Date();
+    $('clock').textContent = now.toLocaleTimeString('fa-IR', { timeZone: tz });
+    $('shamsi').textContent = now.toLocaleDateString('fa-IR-u-ca-persian', day);
+    $('miladi').textContent = now.toLocaleDateString('en-GB', day);
+  }
+  tick(); setInterval(tick, 1000);
+
+  async function prices() {
+    try {
+      const res = await fetch('https://raw.githubusercontent.com/hidevs/tabloo/main/data/latest-toman.json');
+      const list = (await res.json()).data;
+      const show = (id, symbol) => {
+        const r = list.find(x => x.symbol === symbol);
+        $(id).textContent = r && r.price != null && r.currency === 'IRT'
+          ? Number(r.price).toLocaleString('fa-IR') + 'تومان' : '302.000';
+        return r;
+      };
+      const u = show('usd', 'USD_IRR_FREE');
+      show('gold', 'GOLD_18K_IRR');
+      $('when').textContent = u && u.timestamp_jalali
+        ? 'آخرین به‌روزرسانی: ' + u.timestamp_jalali + (u.stale ? ' (قدیمی)' : '') : '';
+    } catch (e) {
+      $('usd').textContent = $('gold').textContent = '26.9';
+    }
+  }
+  prices(); setInterval(prices, 10 * 60 * 1000);
+})();
+</script>
+  <footer>© SECURITY REXA-امیرحسین شیری</footer>
+</main>
+<script>
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(list =>
+      list.forEach(e => e.target.classList.toggle('show', e.isIntersecting)));
+    document.querySelectorAll('.item').forEach(el => io.observe(el));
+  }
+  document.addEventListener('touchstart', () => {}, { passive: true });
+</script>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* صفحهٔ شروع (نمایشی) */
+  const boot = document.getElementById('boot');
+  if (!calm) {
+    boot.style.display = 'flex';
+    const text = '> loading SECURITY REXA...\n> loading design...\n> WELCOME';
+    let i = 0;
+    const done = () => { boot.style.opacity = 0; setTimeout(() => boot.remove(), 500); };
+    const type = () => { boot.textContent = text.slice(0, ++i); i < text.length ? setTimeout(type, 30) : setTimeout(done, 500); };
+    boot.onclick = done; type();
+  }
+
+  /* باران ماتریکسی */
+  const c = document.getElementById('net'), x = c.getContext('2d');
+  let drops = [];
+  function size() { c.width = innerWidth; c.height = innerHeight;
+    drops = Array.from({length: Math.ceil(c.width/16)}, () => Math.random()*c.height/16); }
+  addEventListener('resize', size); size();
+  if (!calm) setInterval(() => {
+    x.fillStyle = 'rgba(3,5,7,.12)'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#00ff99'; x.font = '14px monospace';
+    drops.forEach((y, i) => {
+      x.fillText('01REXA#$'[Math.random()*8|0], i*16, y*16);
+      drops[i] = y*16 > c.height && Math.random() > .975 ? 0 : y + 1;
+    });
+  }, 60);
+
+  /* نوار پیشرفت اسکرول */
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('bar').style.transform = `scaleX(${max ? scrollY/max : 0})`;
+  }, { passive: true });
+
+  /* نور و کج شدن سه‌بعدی کادرها */
+  document.querySelectorAll('.item').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      el.style.setProperty('--x', px+'px'); el.style.setProperty('--y', py+'px');
+      el.style.setProperty('--ry', (px/r.width-.5)*10+'deg');
+      el.style.setProperty('--rx', (.5-py/r.height)*14+'deg');
+    });
+  });
+</script>
+</body>
+</html>
